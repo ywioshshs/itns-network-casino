@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b12">
+  <title>ITNS // Network Casino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+  <div class="grid-bg"></div>
+  <div class="scanlines"></div>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+
+
+  <header class="topbar">
+    <a class="brand" href="#" onclick="goHome(); return false;">
+      <span class="brand-icon">⌘</span>
+      ITNS<span class="brand-green">//NETWORK</span>
+    </a>
+    <div class="system-status">
+      <span class="live-dot"></span>
+      SYSTEM ONLINE
+    </div>
+  </header>
+
+
+  <main class="container">
+
+
+    <!-- HOME -->
+    <section id="homeScreen" class="screen">
+      <div class="hero">
+        <div class="eyebrow"><span></span> ITNS NETWORKING CHALLENGE <span></span></div>
+        <h1>THE NETWORK<br><span class="gradient-text">CASINO</span></h1>
+        <p class="hero-subtitle">
+          KNOW THE NETWORK. PLAY THE GAME. OWN THE LEADERBOARD.
+        </p>
+        <div class="hero-decoration">
+          <span>01001001</span>
+          <span class="decoration-line"></span>
+          <span>11001010</span>
+        </div>
+      </div>
+
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">TOTAL CREDITS</span>
+          <strong id="creditDisplay">0</strong>
+          <span class="stat-foot">YOUR LOCAL TOTAL</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">GAMES PLAYED</span>
+          <strong id="gamesDisplay">0</strong>
+          <span class="stat-foot">ROUNDS COMPLETED</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">BEST STREAK</span>
+          <strong id="streakDisplay">0</strong>
+          <span class="stat-foot">CORRECT IN A ROW</span>
+        </div>
+      </div>
+
+
+      <div class="section-title">
+        <div>
+          <span class="section-kicker">01 // SELECT YOUR MODE</span>
+          <h2>CHOOSE YOUR GAME</h2>
+        </div>
+        <span class="small-tag">10 QUESTIONS PER ROUND</span>
+      </div>
+
+
+      <div class="mode-grid">
+        <button class="mode-card jackpot" onclick="startGame('jackpot')">
+          <div class="mode-top">
+            <span class="mode-symbol">✦</span>
+            <span class="mode-number">MODE_01</span>
+          </div>
+          <h3>JACKPOT RUSH</h3>
+          <p>Build your correct-answer streak. Every consecutive answer increases your credit bonus.</p>
+          <span class="mode-action">ENTER GAME <b>→</b></span>
+        </button>
+
+
+        <button class="mode-card vault" onclick="startGame('vault')">
+          <div class="mode-top">
+            <span class="mode-symbol">▣</span>
+            <span class="mode-number">MODE_02</span>
+          </div>
+          <h3>THE VAULT</h3>
+          <p>Start with easier questions. Then face tougher networking challenges for bigger rewards.</p>
+          <span class="mode-action">ENTER GAME <b>→</b></span>
+        </button>
+
+
+        <button class="mode-card survival" onclick="startGame('survival')">
+          <div class="mode-top">
+            <span class="mode-symbol">♥</span>
+            <span class="mode-number">MODE_03</span>
+          </div>
+          <h3>SURVIVAL</h3>
+          <p>You get three lives. Keep answering correctly and see if you can make it through.</p>
+          <span class="mode-action">ENTER GAME <b>→</b></span>
+        </button>
+      </div>
+
+
+      <section class="leaderboard-section">
+        <div class="section-title">
+          <div>
+            <span class="section-kicker">02 // GLOBAL CLASS RANKING</span>
+            <h2>CLASS LEADERBOARD</h2>
+          </div>
+          <button class="refresh-button" onclick="renderLeaderboard()">↻ REFRESH</button>
+        </div>
+
+
+        <div class="leaderboard-panel">
+          <div class="leaderboard-header">
+            <span>RANK</span>
+            <span>PLAYER</span>
+            <span class="score-heading">CREDITS</span>
+          </div>
+          <div id="leaderboardList">
+            <div class="empty-board">CONNECTING TO DATABASE...</div>
+          </div>
+          <div class="leaderboard-footer">
+            <span class="live-dot"></span>
+            LIVE CLASS RANKINGS
+          </div>
+        </div>
+      </section>
+    </section>
+
+
+    <!-- GAME -->
+    <section id="gameScreen" class="screen hidden">
+      <div class="game-heading">
+        <button class="back-button" onclick="goHome()">← EXIT GAME</button>
+        <span id="modeLabel" class="mode-label">JACKPOT RUSH</span>
+      </div>
+
+
+      <div class="game-stats">
+        <div class="game-stat">
+          <span>QUESTION</span>
+          <strong id="questionNumber">1/10</strong>
+        </div>
+        <div class="game-stat">
+          <span>CREDITS</span>
+          <strong id="gameCredits">0</strong>
+        </div>
+        <div class="game-stat">
+          <span>STREAK</span>
+          <strong id="gameStreak">0</strong>
+        </div>
+        <div class="game-stat" id="livesBox">
+          <span>LIVES</span>
+          <strong id="gameLives">♥ ♥ ♥</strong>
+        </div>
+      </div>
+
+
+      <div class="progress-info">
+        <span>ROUND PROGRESS</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+
+
+      <div class="question-panel">
+        <div class="question-top">
+          <span id="questionCategory">NETWORKING</span>
+          <span class="question-chip">KNOWLEDGE CHECK</span>
+        </div>
+
+
+        <h2 id="questionText">Loading question...</h2>
+        <div id="answerOptions" class="answers-grid"></div>
+
+
+        <div id="feedback" class="feedback"></div>
+        <button id="nextButton" class="main-button hidden" onclick="nextQuestion()">
+          NEXT QUESTION →
+        </button>
+      </div>
+      <p class="game-tip">TIP: TAKE YOUR TIME. ACCURACY MATTERS.</p>
+    </section>
+
+
+    <!-- RESULTS -->
+    <section id="endScreen" class="screen hidden">
+      <div class="results-panel">
+        <div class="result-icon">✦</div>
+        <span class="section-kicker">ROUND COMPLETE // RESULTS</span>
+        <h1 id="endTitle">NICE WORK!</h1>
+        <p id="endMessage" class="hero-subtitle">You finished your round.</p>
+
+
+        <div class="result-score">
+          <span>YOUR CREDITS</span>
+          <strong id="finalCredits">0</strong>
+          <small>FAKE GAME POINTS</small>
+        </div>
+
+
+        <div class="result-details">
+          <div>
+            <span>CORRECT ANSWERS</span>
+            <strong id="finalCorrect">0/10</strong>
+          </div>
+          <div>
+            <span>BEST STREAK</span>
+            <strong id="finalStreak">0</strong>
+          </div>
+          <div>
+            <span>ACCURACY</span>
+            <strong id="finalAccuracy">0%</strong>
+          </div>
+        </div>
+
+
+        <label class="name-label" for="playerName">CHOOSE A CLASSROOM NICKNAME</label>
+        <input id="playerName" maxlength="18" placeholder="Enter nickname..." autocomplete="off">
+
+
+        <button id="saveButton" class="main-button" onclick="saveScore()">
+          SAVE TO CLASS LEADERBOARD →
+        </button>
+        <p id="saveMessage" class="feedback"></p>
+
+
+        <button class="secondary-button" onclick="goHome()">BACK TO MAIN MENU</button>
+      </div>
+    </section>
+
+
+  </main>
+
+
+  <footer>
+    <span>ITNS // NETWORK CASINO</span>
+    <span>BUILT FOR NETWORKING KNOWLEDGE</span>
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
